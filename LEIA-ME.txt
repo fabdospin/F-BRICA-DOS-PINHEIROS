@@ -1,0 +1,62 @@
+FÁBRICA DOS PINHEIROS — LOJA VIRTUAL
+====================================
+
+O QUE VEM NESTA VERSÃO
+- Site responsivo com visual mais completo e profissional.
+- Catálogo com filtros, sacola e cálculo do subtotal.
+- Checkout transparente do Mercado Pago (Payment Brick) preparado para Pix e cartões habilitados na conta.
+- Funções de servidor Netlify para manter o Access Token privado.
+- Atalho de WhatsApp: +55 31 98896-5105.
+
+IMPORTANTE: O SITE AINDA NÃO ESTÁ RECEBENDO PAGAMENTOS
+A integração está preparada, mas só funcionará depois de publicar com as credenciais corretas do Mercado Pago. Não coloque o Access Token no HTML, em produtos.js ou em qualquer arquivo público.
+
+1) SUBSTITUA OS PRODUTOS DE EXEMPLO
+Abra produtos.js e edite nome, altura, descrição, preço e imagem. Os quatro produtos e preços atuais são apenas exemplos, não representam estoque ou valores confirmados.
+O arquivo netlify/functions/create-payment.js também contém uma cópia dos IDs e preços para validar o valor no servidor. Sempre que mudar IDs ou preços no produtos.js, atualize também o catálogo CATALOG nesse arquivo para que os valores do checkout coincidam.
+Use fotos próprias ou imagens que você tenha autorização para usar.
+
+2) CONFIGURE O MERCADO PAGO COM O RESPONSÁVEL
+O titular adulto da conta deve criar/selecionar uma aplicação no painel Mercado Pago Developers e obter:
+- Public Key (chave pública)
+- Access Token (chave privada)
+Comece usando credenciais de TESTE. Só mude para PRODUÇÃO depois de concluir testes e conferir as condições da conta.
+
+3) PUBLIQUE NA NETLIFY COM AS FUNÇÕES DE SERVIDOR
+Esta versão usa funções serverless; não basta abrir index.html no computador nem fazer upload apenas dos arquivos estáticos.
+Caminho recomendado:
+- Crie/acesse uma conta Netlify do responsável.
+- Instale Node.js e o Netlify CLI no computador.
+- Extraia esta pasta e abra o terminal dentro dela.
+- Execute: npm install -g netlify-cli
+- Execute: netlify login
+- Execute: netlify init (ou conecte o projeto a um site existente)
+- Configure as variáveis de ambiente no painel do site em Site configuration > Environment variables (o nome pode variar):
+    MP_PUBLIC_KEY = Public Key do Mercado Pago
+    MP_ACCESS_TOKEN = Access Token do Mercado Pago
+- Publique com: netlify deploy --prod
+O netlify.toml já aponta a pasta das funções.
+
+SEGURANÇA
+- MP_PUBLIC_KEY pode ser entregue ao frontend pelo endpoint public-config.
+- MP_ACCESS_TOKEN deve ficar exclusivamente nas variáveis de ambiente da Netlify. Nunca compartilhe em mensagens, prints ou arquivos públicos.
+- Não envie dados completos de cartão ou credenciais por WhatsApp.
+
+4) TESTE ANTES DE VENDER
+- Publique primeiro com credenciais de TESTE e siga o fluxo de testes oficial do Mercado Pago.
+- Teste Pix e cartões usando os dados de teste fornecidos pelo Mercado Pago; não use cartão real em ambiente de teste.
+- Confira se o pagamento aparece corretamente na conta do responsável.
+- Depois de validar, troque as variáveis para credenciais de PRODUÇÃO e publique novamente.
+
+5) ATENÇÃO A FRETE, ESTOQUE E POLÍTICAS
+- O subtotal do checkout considera apenas os produtos. Frete não está calculado nesta versão; confirme o valor e o prazo de entrega com o cliente antes de ele pagar.
+- Os produtos, preços e fotos são exemplos. Atualize tudo antes de divulgar a loja.
+- Esta versão não tem painel de estoque, gestão de pedidos, cálculo automático de frete nem webhook de atualização de status. Acompanhe as vendas e confirme o status no painel Mercado Pago.
+- Antes de operar, publique informações verdadeiras de identificação da loja, contato, prazo, entrega, trocas, devoluções e privacidade conforme as regras aplicáveis.
+
+ARQUIVOS
+index.html                         Página da loja
+produtos.js                        Produtos, imagens, preços e WhatsApp
+netlify.toml                       Configuração de publicação Netlify
+netlify/functions/public-config.js Entrega somente a chave pública
+netlify/functions/create-payment.js Valida carrinho e cria pagamento no Mercado Pago
